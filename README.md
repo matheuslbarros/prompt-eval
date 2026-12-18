@@ -12,6 +12,8 @@ A web app for evaluating prompts with the workflow from Anthropic's prompt engin
 
 The prompt editor also has a **technique checklist** that updates as you type: clear and direct first line, specific guidelines, XML tags around inputs, examples, inputs used, and output format. An **AI review** button asks Claude to critique the prompt and suggest a rewrite.
 
+![Prompt Eval in three steps: a meal-plan prompt is written while the technique checklist turns green, an eval run grades six test cases and the average score climbs to 8.3, and prompt v2 beats v1 by 2.5 points on every test case](docs/demo.svg)
+
 ## Stack
 
 | | |
@@ -79,6 +81,8 @@ npm run dev                  # http://localhost:5173 (proxies /api to :8000)
 cd backend && pytest && ruff check . && ruff format --check .
 cd frontend && npm run typecheck && npm run lint && npm test && npm run build
 ```
+
+The README animation, `docs/demo.svg`, is drawn by `frontend/scripts/make-readme-svg.ts`. To redraw it after changing the script, run `cd frontend && npm run readme:svg` (Node 22.18 or later). The prompt, test cases and scores in it are made up.
 
 ## Configuration (`backend/.env`)
 
