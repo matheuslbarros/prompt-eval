@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-lg: 0.75rem;
+  --radius-md: 0.5rem;
+}
+
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.21 0.006 285);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.96 0.003 285);
+  --muted-foreground: oklch(0.52 0.015 285);
+  --border: oklch(0.91 0.004 285);
+  --input: oklch(0.91 0.004 285);
+  --ring: oklch(0.65 0.2 130);
+  --primary: oklch(0.55 0.17 135);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.003 285);
+  --accent: oklch(0.95 0.003 285);
+  --destructive: oklch(0.6 0.22 25);
+  --success: oklch(0.6 0.16 150);
+  --warning: oklch(0.72 0.16 75);
+}
+
+.dark {
+  --background: oklch(0.145 0.004 285);
+  --foreground: oklch(0.96 0.003 285);
+  --card: oklch(0.18 0.005 285);
+  --muted: oklch(0.23 0.006 285);
+  --muted-foreground: oklch(0.68 0.012 285);
+  --border: oklch(0.27 0.006 285);
+  --input: oklch(0.3 0.006 285);
+  --ring: oklch(0.84 0.19 128);
+  --primary: oklch(0.86 0.2 128);
+  --primary-foreground: oklch(0.2 0.03 130);
+  --secondary: oklch(0.24 0.006 285);
+  --accent: oklch(0.26 0.006 285);
+  --destructive: oklch(0.65 0.21 25);
+  --success: oklch(0.75 0.16 150);
+  --warning: oklch(0.82 0.15 80);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-primary/30;
+  }
+}
